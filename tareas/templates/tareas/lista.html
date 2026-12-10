@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+{% load static %}
+    <html lang="es">
+        <head>
+            <tittle>Mis Tareas</tittle>
+            <link rel="stylesheet" href="{% static 'tarea/estilos.css'}">
+        </head>
+        <body>
+            <h1>Mis tareas</h1>
+            {% if error %}
+                <p class="error">
+                    {{error}}   
+            </p>
+        {% endif %}
+        {% for tarea in tareas %}
+            <div class="tarea {% if tarea.realizada %}hecha{% endif %}">
+                {{ tarea.titulo }}
+            </div>
+        {% empty %}
+            <p>No hay tareas</p>
+        {% endfor %}
+        <hr>
+        <form method="post" action="{% url 'crear'%}">
+            {% csrf_token %}
+            <input type="text" name="titulo" required minlength="3">
+            <buttom type="submit">Agregar</buttom>
+        </form>
+    </body>
+</html>     
