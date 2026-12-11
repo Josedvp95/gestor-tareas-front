@@ -1,5 +1,5 @@
-from django.shortcuts import render
-from django.views.decorators.http import require_post
+from django.shortcuts import render, redirect
+from django.views.decorators.http import require_POST
 from . import api 
 import requests
 
@@ -13,10 +13,10 @@ def listar(request):
         tareas = ()
         error = "No se pudo conectar con la API"
 
-    retur render(request, "tarea/lista.html", {"tareas": tareas, "error": error})
+    return render(request, "tarea/lista.html", {"tareas": tareas, "error": error})
 
 
-@require_post
+@require_POST
 def crear(request):
     titulo = request.POST["titulo"]
     api.crear_tarea(titulo)

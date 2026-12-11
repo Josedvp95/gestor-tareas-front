@@ -1,0 +1,22 @@
+body {
+    font-family: sans-serif;
+    max-width: 600px;
+    margin: 40px auto;
+}
+ 
+.tarea {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: #75c95e;
+}
+ 
+.hecha {
+    text-decoration: line-through;
+    color: white;
+}
+
+.error {color: red;
+    font-weight: bold;
+    margin-top: 20px;
+}
