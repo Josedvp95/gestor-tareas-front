@@ -25,3 +25,7 @@ def _obtener_tarea(tarea_id):
     respuesta = requests.get(f"{settings.API_URL}/tareas/{tarea_id}", timeout=TIMEOUT)
     respuesta.raise_for_status()
     return respuesta.json()
+
+def eliminar(tarea_id):
+    respuesta = requests.delete(f"{settings.API_URL}/tareas/{tarea_id}", timeout=TIMEOUT)
+    respuesta.raise_for_status()

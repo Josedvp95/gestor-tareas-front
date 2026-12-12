@@ -1,9 +1,13 @@
+from django.contrib import messages
 from django.shortcuts import render, redirect
 from django.views.decorators.http import require_POST
 from . import api 
 import requests
 
+
 # create your view here
+
+MESSAGE_ERROR = "Ups estamos presentando un problema, intenta más tarde"
 
 def listar(request):
     try:
@@ -27,4 +31,12 @@ def crear(request):
 def completar(request, tarea_id):
     api.completar(tarea_id)
     return redirect("listar")
+
+@require_POST
+def eliminar(request, tarea_id):
+    try:
+        api.eliminar(tarea_id)
+    except requests.RequestException:
+        messages.error(request, MESSAGE_ERROR)
+    return redirect("listar")  
     
