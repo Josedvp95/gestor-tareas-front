@@ -15,6 +15,9 @@
         {% for tarea in tareas %}
             <div class="tarea {% if tarea.realizada %}hecha{% endif %}">
                 {{ tarea.titulo }}
+                {% if not tarea.realizada %}
+                    <a href="{% url 'completar' tarea.id %}">Marcar como realizada</a>
+                {% endif %}
             </div>
         {% empty %}
             <p>No hay tareas</p>

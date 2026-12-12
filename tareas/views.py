@@ -21,4 +21,10 @@ def crear(request):
     titulo = request.POST["titulo"]
     api.crear_tarea(titulo)
     return redirect("listar")
+
+
+@require_POST
+def completar(request, tarea_id):
+    api.completar(tarea_id)
+    return redirect("listar")
     
