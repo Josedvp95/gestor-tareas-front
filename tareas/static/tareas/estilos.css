@@ -2,79 +2,152 @@ body {
     font-family: sans-serif;
     max-width: 600px;
     margin: 40px auto;
-}
- 
-.tarea {
-    padding: 12px;
-    margin-bottom: 8px;
-    border-radius: 8px;
-    background: #75c95e;
-}
- 
-.hecha {
-    text-decoration: line-through;
-    color: rgb(248, 246, 246);
+    background-color: #fdf8f3;
+    color: #3d2c24;
 }
 
-.error {color: red;
+h1 {
+    color: #5c3a21;
+}
+
+.tarea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: #f6e5d5;
+    border: 1px solid #e6ccb2;
+    color: #3d2c24;
+}
+
+.hecha {
+    text-decoration: line-through;
+    background: #ebe2d8;
+    border-color: #d6ccc2;
+    color: #8c7a6b;
+}
+
+.acciones {
+    display: flex;
+    gap: 8px;
+}
+
+/* Estilo general de botones */
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button-option {
+    background-color: #e09f3e;
+    color: #ffffff;
+}
+
+.button-option:hover {
+    background-color: #c98a2e;
+}
+
+/* Diferenciar el botón Eliminar (segundo formulario dentro de .acciones) */
+.acciones form:last-child .button-option {
+    background-color: #b84a39;
+}
+
+.acciones form:last-child .button-option:hover {
+    background-color: #9c3b2c;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e6ccb2;
+    margin: 20px 0;
+}
+
+/* Caja de texto y botón Agregar */
+input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #d4b59e;
+    border-radius: 6px;
+    background-color: #fffcf9;
+    color: #3d2c24;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #d96b43;
+}
+
+button[type="submit"] {
+    background-color: #d96b43;
+    color: #ffffff;
+    padding: 8px 16px;
+}
+
+button[type="submit"]:hover {
+    background-color: #bf5833;
+}
+
+.error {
+    color: #b84a39;
     font-weight: bold;
     margin-top: 20px;
 }
 
 .alertas {
     position: fixed;
-    inset: auto 0 16px 0;      /* abajo, centrado */
+    inset: auto 0 16px 0; /* abajo, centrado */
     margin-inline: auto;
     width: min(600px, calc(100% - 32px));
     z-index: 1000;
- 
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
- 
     pointer-events: none;
 }
- 
+
 .alerta {
     padding: 12px 16px;
     border-radius: 6px;
-    border: 1px solid transparent;
+    border: 1px solid #e6ccb2;
+    background-color: #fff6eb;
+    color: #3d2c24;
     font-family: sans-serif;
+    box-shadow: 0 4px 12px rgba(92, 58, 33, 0.12);
     animation: desaparecer 0.6s ease 5s forwards;
- 
     pointer-events: none;
 }
- 
-.alerta-error {
-    background-color: #f8d7da;
-    color: #842029;
-    border-color: #f5c2c7;
-}
- 
+
 .alerta-success {
-    background-color: #d1e7dd;
-    color: #0f5132;
-    border-color: #badbcc;
+    background-color: #f7ebd9;
+    border-color: #d99b52;
+    color: #5c3a21;
 }
- 
+
+.alerta-info {
+    background-color: #f6e5d5;
+    border-color: #d9825b;
+    color: #4a2e1b;
+}
+
+.alerta-error,
+.alerta-danger {
+    background-color: #fae3df;
+    border-color: #b84a39;
+    color: #7a261a;
+}
+
 @keyframes desaparecer {
-    to { opacity: 0; }
-}
-
-button {
-    background-color: #75c95e;
-    color: white;
-    border: 1px solid #070606;
-    padding: 8px 16px;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.button-option {
-    background-color: #5f1dda;
-    color: white;
-    border: black 1px solid;
-    padding: 8px 16px;
-    border-radius: 4px;
-    cursor: pointer;
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
 }
