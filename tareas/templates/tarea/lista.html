@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 {% load static %}
-    <html lang="es">
-        <head>
-            <tittle>Mis Tareas</tittle>
-            <link rel="stylesheet" href="{% static 'tarea/estilos.css'}">
-        </head>
-        <body>
-            <h1>Mis tareas</h1>
-            {% if error %}
-                <p class="error">
-                    {{error}}   
+<html lang="es">
+    <head>
+        <title>Mis Tareas</title>
+        <link rel="stylesheet" href="{% static 'tareas/estilos.css'%}">
+    </head>
+    <body>
+        <h1>Mis tareas</h1>
+        {% if error %}
+            <p class="error">
+                {{error}}   
             </p>
         {% endif %}
         {% for tarea in tareas %}
@@ -18,12 +18,12 @@
                 {% if not tarea.realizada %}
                     <form method="post" action="{% url 'completar' tarea.id %}">
                         {% csrf_token %}
-                        <button>Completar</button>
+                        <button class="button-option">Completar</button>
                     </form>
                 {% endif %}
                 <form method="post" action="{% url 'eliminar' tarea.id %}">
                     {% csrf_token %}
-                    <button>Eliminar</button>
+                    <button class="button-option">Eliminar</button>
                 </form>
             </div>
         {% empty %}
@@ -33,7 +33,7 @@
         <form method="post" action="{% url 'crear'%}">
             {% csrf_token %}
             <input type="text" name="titulo" required minlength="3">
-            <buttom type="submit">Agregar</buttom>
+            <button type="submit">Agregar</button>
         </form>
         {% if messages %}
             <div class="alertas">

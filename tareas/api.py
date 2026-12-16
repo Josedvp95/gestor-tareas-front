@@ -10,7 +10,7 @@ def listar():
     return respuesta.json()
 
 def crear_tarea(titulo: str):
-    tarea = {"titulos": titulo, "Hecha":False }
+    tarea = {"titulo": titulo, "realizada":False }
     respuesta = requests.post(f"{settings.API_URL}/tareas", json= tarea, timeout=TIMEOUT)
     respuesta.raise_for_status()
     return respuesta.json()

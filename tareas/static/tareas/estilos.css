@@ -13,7 +13,7 @@ body {
  
 .hecha {
     text-decoration: line-through;
-    color: white;
+    color: rgb(248, 246, 246);
 }
 
 .error {color: red;
@@ -22,10 +22,17 @@ body {
 }
 
 .alertas {
-    margin: 1rem 0;
+    position: fixed;
+    inset: auto 0 16px 0;      /* abajo, centrado */
+    margin-inline: auto;
+    width: min(600px, calc(100% - 32px));
+    z-index: 1000;
+ 
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+ 
+    pointer-events: none;
 }
  
 .alerta {
@@ -33,13 +40,15 @@ body {
     border-radius: 6px;
     border: 1px solid transparent;
     font-family: sans-serif;
-    animation: desaparecer 0.5s ease 4s forwards;
+    animation: desaparecer 0.6s ease 5s forwards;
+ 
+    pointer-events: none;
 }
  
 .alerta-error {
     background-color: #f8d7da;
-    color: #0f5132;
-    border-color: #badbcc;
+    color: #842029;
+    border-color: #f5c2c7;
 }
  
 .alerta-success {
@@ -49,22 +58,23 @@ body {
 }
  
 @keyframes desaparecer {
-    0% {
-        opacity: 1;
-        max-height: 100px;
-    }
-    99% {
-        opacity: 0;
-        max-height: 100px;
-        padding: 12px 16px;
-        margin: 0;
-    }
-    100% {
-        opacity: 0;
-        max-height: 0;
-        padding: 0;
-        border: 0;
-        overflow: hidden;
-    }
+    to { opacity: 0; }
 }
- 
+
+button {
+    background-color: #75c95e;
+    color: white;
+    border: 1px solid #070606;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.button-option {
+    background-color: #5f1dda;
+    color: white;
+    border: black 1px solid;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}

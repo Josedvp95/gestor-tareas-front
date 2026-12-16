@@ -23,19 +23,28 @@ def listar(request):
 @require_POST
 def crear(request):
     titulo = request.POST["titulo"]
-    api.crear_tarea(titulo)
+    try:
+        api.crear_tarea(titulo)
+        messages.success(request, "Tarea creada correctamente")
+    except requests.RequestException:
+        messages.error(request, MESSAGE_ERROR)
     return redirect("listar")
 
 
 @require_POST
 def completar(request, tarea_id):
-    api.completar(tarea_id)
+    try:
+        api.completar(tarea_id)
+        messages.success(request, "Tarea completada correctamente")
+    except requests.RequestException:
+        messages.error(request, MESSAGE_ERROR)
     return redirect("listar")
 
 @require_POST
 def eliminar(request, tarea_id):
     try:
         api.eliminar(tarea_id)
+        messages.success(request, "Tarea eliminada correctamente")
     except requests.RequestException:
         messages.error(request, MESSAGE_ERROR)
     return redirect("listar")  
