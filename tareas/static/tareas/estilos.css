@@ -34,7 +34,8 @@ h1 {
     gap: 8px;
 }
 
-/* Estilo general de botones */
+
+
 button {
     border: none;
     border-radius: 6px;
@@ -53,7 +54,7 @@ button {
     background-color: #c98a2e;
 }
 
-/* Diferenciar el botón Eliminar (segundo formulario dentro de .acciones) */
+
 .acciones form:last-child .button-option {
     background-color: #b84a39;
 }
@@ -68,7 +69,7 @@ hr {
     margin: 20px 0;
 }
 
-/* Caja de texto y botón Agregar */
+
 input[type="text"] {
     padding: 8px 12px;
     border: 1px solid #d4b59e;
@@ -83,14 +84,16 @@ input[type="text"]:focus {
 }
 
 button[type="submit"] {
-    background-color: #d96b43;
+    background-color: #c87d32;
     color: #ffffff;
     padding: 8px 16px;
 }
 
+
 button[type="submit"]:hover {
     background-color: #bf5833;
 }
+
 
 .error {
     color: #b84a39;
